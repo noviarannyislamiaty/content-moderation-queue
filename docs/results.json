@@ -1,0 +1,256 @@
+{
+  "dataset": {
+    "posts": 4000,
+    "train": 2400,
+    "val": 800,
+    "test": 800,
+    "label_counts": {
+      "spam": 436,
+      "scam": 444,
+      "harassment": 458,
+      "offplatform_payment": 436,
+      "self_promotion": 387
+    },
+    "safe_posts": 2164,
+    "obfuscated_posts": 533
+  },
+  "classifier": {
+    "macro_f1@0.5_model_only": 0.9701,
+    "macro_f1@0.5_model_plus_rules": 0.9701,
+    "per_label": {
+      "spam": {
+        "support": 84,
+        "average_precision": 0.9605,
+        "f1@0.5": 0.9756
+      },
+      "scam": {
+        "support": 94,
+        "average_precision": 0.9524,
+        "f1@0.5": 0.9733
+      },
+      "harassment": {
+        "support": 96,
+        "average_precision": 0.9506,
+        "f1@0.5": 0.9681
+      },
+      "offplatform_payment": {
+        "support": 78,
+        "average_precision": 0.9498,
+        "f1@0.5": 0.953
+      },
+      "self_promotion": {
+        "support": 78,
+        "average_precision": 0.9772,
+        "f1@0.5": 0.9804
+      }
+    }
+  },
+  "policy_thresholds": {
+    "spam": {
+      "review": 0.922,
+      "remove": 0.9713
+    },
+    "scam": {
+      "review": 0.9585,
+      "remove": null
+    },
+    "harassment": {
+      "review": 0.8828,
+      "remove": 0.8828
+    },
+    "offplatform_payment": {
+      "review": 0.9136,
+      "remove": 0.9136
+    },
+    "self_promotion": {
+      "review": 0.8635,
+      "remove": null
+    }
+  },
+  "policy_targets": {
+    "remove_precision": 0.98,
+    "review_recall": 0.9
+  },
+  "decisions_test": {
+    "n": 800,
+    "auto_approve_pct": 56.25,
+    "human_review_pct": 22.0,
+    "auto_remove_pct": 21.75,
+    "auto_handled_pct": 78.0,
+    "false_removal_rate_pct": 0.0,
+    "missed_violation_rate_pct": 5.11,
+    "violation_catch_rate_pct": 93.82
+  },
+  "ablation": {
+    "obfuscated_test_posts": 116,
+    "recall_obfuscated_no_normalization": 0.9394,
+    "recall_obfuscated_with_normalization": 0.9697,
+    "recall_obfuscated_with_normalization_and_rules": 0.9697,
+    "macro_f1_no_normalization": 0.9628
+  },
+  "policy_sweep": [
+    {
+      "remove_precision_target": 0.97,
+      "review_recall_target": 0.9,
+      "auto_handled_pct": 94.0,
+      "human_review_pct": 6.0,
+      "false_removal_rate_pct": 0.64,
+      "violation_catch_rate_pct": 95.97
+    },
+    {
+      "remove_precision_target": 0.97,
+      "review_recall_target": 0.95,
+      "auto_handled_pct": 93.25,
+      "human_review_pct": 6.75,
+      "false_removal_rate_pct": 0.64,
+      "violation_catch_rate_pct": 96.77
+    },
+    {
+      "remove_precision_target": 0.98,
+      "review_recall_target": 0.9,
+      "auto_handled_pct": 78.0,
+      "human_review_pct": 22.0,
+      "false_removal_rate_pct": 0.0,
+      "violation_catch_rate_pct": 93.82
+    },
+    {
+      "remove_precision_target": 0.98,
+      "review_recall_target": 0.95,
+      "auto_handled_pct": 76.25,
+      "human_review_pct": 23.75,
+      "false_removal_rate_pct": 0.0,
+      "violation_catch_rate_pct": 96.51
+    },
+    {
+      "remove_precision_target": 0.99,
+      "review_recall_target": 0.9,
+      "auto_handled_pct": 66.0,
+      "human_review_pct": 34.0,
+      "false_removal_rate_pct": 0.0,
+      "violation_catch_rate_pct": 91.13
+    },
+    {
+      "remove_precision_target": 0.99,
+      "review_recall_target": 0.95,
+      "auto_handled_pct": 63.0,
+      "human_review_pct": 37.0,
+      "false_removal_rate_pct": 0.0,
+      "violation_catch_rate_pct": 96.51
+    }
+  ],
+  "queue": {
+    "total_posts": 20000,
+    "routed": {
+      "auto_approve": 11289,
+      "human_review": 4450,
+      "auto_remove": 4261
+    },
+    "reviewed": 4320,
+    "backlog_end": 130,
+    "wait_minutes_median": 0.0,
+    "wait_minutes_p90": 10.0,
+    "sla_breach_pct": 2.88,
+    "reviews_per_moderator": 720.0,
+    "reviewer_utilization_pct": 100.0,
+    "reviewer_errors": 123,
+    "appeals": 402,
+    "appeals_overturned": 0,
+    "appeal_overturn_pct": 0.0,
+    "true_false_removals": 0,
+    "false_removal_rate_pct": 0.0,
+    "moderators": 6,
+    "sla_hours": 4.0,
+    "daily_volume": 20000
+  },
+  "queue_hourly_backlog": [
+    11,
+    20,
+    24,
+    33,
+    70,
+    72,
+    92,
+    86,
+    76,
+    95,
+    80,
+    101,
+    72,
+    88,
+    89,
+    88,
+    78,
+    107,
+    95,
+    82,
+    93,
+    120,
+    123,
+    130
+  ],
+  "capacity_sweep": [
+    {
+      "moderators": 2,
+      "sla_breach_pct": 56.49,
+      "backlog_end": 3010,
+      "wait_p90_min": 27.1,
+      "utilization_pct": 100.0
+    },
+    {
+      "moderators": 3,
+      "sla_breach_pct": 49.17,
+      "backlog_end": 2290,
+      "wait_p90_min": 326.0,
+      "utilization_pct": 100.0
+    },
+    {
+      "moderators": 4,
+      "sla_breach_pct": 29.8,
+      "backlog_end": 1570,
+      "wait_p90_min": 13.0,
+      "utilization_pct": 100.0
+    },
+    {
+      "moderators": 5,
+      "sla_breach_pct": 16.29,
+      "backlog_end": 850,
+      "wait_p90_min": 11.0,
+      "utilization_pct": 100.0
+    },
+    {
+      "moderators": 6,
+      "sla_breach_pct": 2.88,
+      "backlog_end": 130,
+      "wait_p90_min": 10.0,
+      "utilization_pct": 100.0
+    },
+    {
+      "moderators": 7,
+      "sla_breach_pct": 0.0,
+      "backlog_end": 0,
+      "wait_p90_min": 2.0,
+      "utilization_pct": 88.3
+    },
+    {
+      "moderators": 8,
+      "sla_breach_pct": 0.0,
+      "backlog_end": 0,
+      "wait_p90_min": 0.0,
+      "utilization_pct": 77.3
+    },
+    {
+      "moderators": 9,
+      "sla_breach_pct": 0.0,
+      "backlog_end": 0,
+      "wait_p90_min": 0.0,
+      "utilization_pct": 68.7
+    },
+    {
+      "moderators": 10,
+      "sla_breach_pct": 0.0,
+      "backlog_end": 0,
+      "wait_p90_min": 0.0,
+      "utilization_pct": 61.8
+    }
+  ]
+}
